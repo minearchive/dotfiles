@@ -176,6 +176,7 @@ in
       pr = "";
     };
   };
+  environment.sessionVariables.VIBE_INCLUDE_COMMIT_SIGNATURE = "false";
 
   xdg.portal = {
     enable = true;

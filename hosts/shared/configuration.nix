@@ -170,6 +170,13 @@ in
   };
   environment.etc.fonts.source = lib.mkForce "${fontconfigConfig}/etc/fonts";
 
+  environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
+    attribution = {
+      commit = "";
+      pr = "";
+    };
+  };
+
   xdg.portal = {
     enable = true;
     extraPortals = with pkgs; [

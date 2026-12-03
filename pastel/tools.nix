@@ -98,6 +98,7 @@ in
       agents.claude-desktop
       agents.mistral-vibe
       agents.herdr-app
+      agents.orca
       # See notes/dsh-require-builtin-patch.md
       agents.dsh
       herdr

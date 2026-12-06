@@ -23,7 +23,7 @@
     };
 
     herdr = {
-      url = "github:ogulcancelik/herdr/v0.7.4";
+      url = "github:ogulcancelik/herdr/v0.9.5";
     };
 
     home-manager = {
@@ -58,7 +58,7 @@
 
     nixpkgs-yt-dlp.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     nixvim = {
       url = "github:nix-community/nixvim";

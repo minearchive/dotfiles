@@ -99,7 +99,6 @@ in
 
   systemd.services.NetworkManager-wait-online.wantedBy = lib.mkForce [ ];
   systemd.services.waydroid-container.wantedBy = lib.mkForce [ ];
-  systemd.timers.clamav-freshclam.wantedBy = lib.mkForce [ ];
 
   # Enable networking
   networking.networkmanager.enable = true;
@@ -269,11 +268,6 @@ in
     tailscale.enable = false;
     openssh.enable = false;
     openssh.generateHostKeys = true;
-
-    clamav = {
-      daemon.enable = false;
-      updater.enable = true;
-    };
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
@@ -302,7 +296,7 @@ in
       "wheel"
       "seat"
     ];
-    shell = pkgs.zsh;
+    shell = pkgs.fish;
   };
 
   # Workaround for GNOME autologin: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-945091229
@@ -331,12 +325,9 @@ in
   environment = {
     systemPackages = with pkgs; [
       tzdata
-      zsh
-      vim
       wget
       seatd
       kitty
-      rustup
       cargo
       fcitx5-gtk
       inputs.swww.packages.${pkgs.stdenv.hostPlatform.system}.swww
@@ -350,8 +341,6 @@ in
       sops
       ssh-to-age
       age
-
-      clamav
     ];
     variables.NIXOS_OZONE_WL = "1";
   };
@@ -378,10 +367,6 @@ in
       dates = "weekly";
       options = "--delete-older-than 7d";
     };
-    extraOptions = ''
-      extra-substituters = https://devenv.cachix.org
-      extra-trusted-public-keys = devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=
-    '';
   };
 
   nixpkgs.config.allowUnfree = true;
@@ -437,10 +422,6 @@ in
       defaultEditor = true;
       viAlias = true;
       vimAlias = true;
-    };
-
-    zsh = {
-      enable = true;
     };
 
     starship = {

@@ -1643,7 +1643,6 @@
         "nixvim": "nixvim",
         "pi": "pi",
         "quickshell": "quickshell_2",
-        "shojiwm": "shojiwm",
         "sidra": "sidra",
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
@@ -1712,26 +1711,6 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "shojiwm": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792840740,
-        "narHash": "sha256-hKZPJTIE3vY8vvcNHk7yOyIUp9JpsJZ+VL6Hql1GYAw=",
-        "owner": "bea4dev",
-        "repo": "ShojiWM",
-        "rev": "44e8ce919286ecae4e68c3a41edfef26ff7f5a79",
-        "type": "github"
-      },
-      "original": {
-        "owner": "bea4dev",
-        "repo": "ShojiWM",
         "type": "github"
       }
     },

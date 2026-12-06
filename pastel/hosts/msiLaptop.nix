@@ -15,7 +15,6 @@ in
 {
   home.packages = [
     vital-fixed
-    inputs.hermes-agent.packages.x86_64-linux.desktop
     (pkgs.reaper.overrideAttrs (oldAttrs: {
       patchelfFlags = (oldAttrs.patchelfFlags or [ ]) ++ [
         "--page-size"

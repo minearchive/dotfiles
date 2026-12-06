@@ -37,43 +37,33 @@ in
   home.packages =
     with pkgs;
     [
-      devenv
       direnv
       yt-dlp-package
       ffmpeg-full
-      figma-linux
       nodejs_22
       pnpm
       deno
       bun
       jetbrains.idea
-      vscode
       pipes-rs
       clock-rs
       cmatrix
       cava
-      cbonsai
-      tenki
       prismlauncher
       steamcmd
       cloudflared
       obsidian
-      gimp
-      inkscape
-      slack
       fastfetch
       evince
       wl-clipboard
       hyprshot
       lollypop
       puddletag
-      recoll
       unzip
       playerctl
       chromium
       obs-studio
       kdePackages.kdenlive
-      alacritty
       typst
       tinymist
       texliveFull
@@ -82,7 +72,6 @@ in
       pandoc
       poppler-utils
       claude-agent-acp
-      bitwig-studio
       xwayland
       xwayland-satellite
       krita

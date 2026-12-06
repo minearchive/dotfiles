@@ -16,16 +16,11 @@
       rustfmt
       tree
       jq
-      firefox
       nixd
-      nil
-      wofi
       swappy
       slurp
 
       python312
-      python312Packages.pip
-      python312Packages.virtualenv
       p7zip
       uv
     ];
@@ -49,7 +44,6 @@
     ./programs/kitty.nix
     ./programs/neovim.nix
     ./programs/niri.nix
-    ./programs/shojiwm.nix
     ./programs/pi.nix
     ./programs/zen.nix
     ./programs/discord.nix

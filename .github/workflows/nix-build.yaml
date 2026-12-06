@@ -51,10 +51,6 @@ jobs:
           # (numtide, pi.cachix, nix-community).
           extra_nix_config: |
             accept-flake-config = true
-            # Keep built outputs so the cache action's post-job GC does not
-            # evict what this run built before the cache is saved.
-            keep-outputs = true
-            keep-env-derivations = true
 
       # Restores the latest cache for this target (built paths are identical
       # across most lock updates, so even daily Dependabot bumps hit hard).
@@ -70,7 +66,9 @@ jobs:
           save: ${{ github.ref == 'refs/heads/master' }}
           gc-max-store-size-linux: 4G
           purge: true
-          purge-prefixes: nix-v1-
+          # Per-target prefix: a job purges only its own target's previous
+          # generations, never the sibling jobs' caches from the same run.
+          purge-prefixes: nix-v1-${{ matrix.target }}-
           purge-created: 0
           purge-last-accessed: P1DT12H
           purge-primary-key: never

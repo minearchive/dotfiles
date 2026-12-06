@@ -3,7 +3,6 @@ let
   agents = inputs.llm-agents-nix.packages.x86_64-linux;
   kyoshin = inputs.kyoshin-flake.packages.x86_64-linux.default;
   apple-music = inputs.sidra.packages.x86_64-linux.default;
-  herdr = inputs.herdr.packages.x86_64-linux.default;
   yt-dlp-package = inputs.nixpkgs-yt-dlp.legacyPackages.${pkgs.stdenv.hostPlatform.system}.yt-dlp;
   label-studio-cli = pkgs.writeShellScriptBin "label-studio" ''
     export LD_LIBRARY_PATH="${
@@ -90,7 +89,7 @@ in
       agents.orca
       # See notes/dsh-require-builtin-patch.md
       agents.dsh
-      herdr
+      agents.herdr
       colab-cli
       label-studio-cli
       kyoshin

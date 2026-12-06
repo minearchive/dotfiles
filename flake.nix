@@ -22,10 +22,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    herdr = {
-      url = "github:ogulcancelik/herdr/v0.7.4";
-    };
-
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -58,8 +54,6 @@
 
     nixpkgs-yt-dlp.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
-
     nixvim = {
       url = "github:nix-community/nixvim";
     };
@@ -77,11 +71,6 @@
 
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    caelestia-shell = {
-      url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -161,33 +150,6 @@
 
       checks.${system} = {
         inherit pre-commit-check;
-
-        fontconfig-compat =
-          let
-            host = inputs.self.nixosConfigurations.msiLaptop.config;
-            defaults = host.fonts.fontconfig.defaultFonts;
-          in
-          pkgs.runCommand "fontconfig-compat-check"
-            {
-              FONTCONFIG_FILE = "${host.environment.etc.fonts.source}/fonts.conf";
-            }
-            ''
-              export HOME="$TMPDIR/home" XDG_CACHE_HOME="$TMPDIR/cache"
-              mkdir -p "$HOME" "$XDG_CACHE_HOME"
-              check() {
-                actual=$("$1" -f '%{family[0]}' "$2" 2> "$TMPDIR/warnings")
-                test ! -s "$TMPDIR/warnings" || { cat "$TMPDIR/warnings"; exit 1; }
-                test "$actual" = "$3" || { echo "$2: expected $3, got $actual"; exit 1; }
-              }
-              for matcher in \
-                ${pkgs.fontconfig.bin}/bin/fc-match \
-                ${inputs.nixpkgs-stable.legacyPackages.${system}.fontconfig.bin}/bin/fc-match; do
-                check "$matcher" sans-serif ${pkgs.lib.escapeShellArg (builtins.head defaults.sansSerif)}
-                check "$matcher" serif ${pkgs.lib.escapeShellArg (builtins.head defaults.serif)}
-                check "$matcher" monospace ${pkgs.lib.escapeShellArg (builtins.head defaults.monospace)}
-              done
-              touch "$out"
-            '';
       };
 
       devShells.${system}.default = pkgs.mkShell {

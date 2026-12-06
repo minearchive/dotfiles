@@ -22,7 +22,7 @@ jobs:
   automerge:
     if: github.actor == 'dependabot[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 125
     steps:
       - name: Wait for checks and merge
         env:
@@ -31,7 +31,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
-          deadline=$((SECONDS + 5700))
+          deadline=$((SECONDS + 7200))
           while true; do
             checks=$(gh pr checks "$PR_NUMBER" --json name,bucket 2>/dev/null || echo '[]')
             others=$(jq -c '[.[] | select(.name != "automerge")]' <<<"$checks")
@@ -39,11 +39,14 @@ jobs:
             failed=$(jq '[.[] | select(.bucket == "fail")] | length' <<<"$others")
             passed=$(jq '[.[] | select(.bucket == "pass" or .bucket == "skipping")] | length' <<<"$others")
 
+            # A failed check cannot recover for this commit; stop early and
+            # leave the PR open for the next update.
+            if [ "$failed" -gt 0 ]; then
+              echo "Some checks failed; leaving the PR open."
+              exit 1
+            fi
+
             if [ "$total" -gt 0 ] && [ "$passed" -eq "$total" ]; then
-              if [ "$failed" -gt 0 ]; then
-                echo "Some checks failed; leaving the PR open."
-                exit 1
-              fi
               echo "All checks passed; merging."
               gh pr merge "$PR_NUMBER" --squash --delete-branch
               exit 0

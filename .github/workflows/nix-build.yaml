@@ -13,7 +13,6 @@ concurrency:
 
 permissions:
   contents: read
-  actions: write # cache-nix-action purges old caches
 
 jobs:
   # Full builds. Excluded systems:
@@ -32,16 +31,12 @@ jobs:
         include:
           - target: msiLaptop
             attr: .#nixosConfigurations.msiLaptop.config.system.build.toplevel
-            cacheable: true
           - target: pastel@msiLaptop
             attr: .#homeConfigurations."pastel@msiLaptop".activationPackage
-            cacheable: true
           - target: pastel@desktop
             attr: .#homeConfigurations."pastel@desktop".activationPackage
-            cacheable: true
           - target: home-wsl
             attr: .#homeConfigurations.wsl.activationPackage
-            cacheable: false
     steps:
       - uses: actions/checkout@v7
 
@@ -52,26 +47,17 @@ jobs:
           extra_nix_config: |
             accept-flake-config = true
 
-      # Restores the latest cache for this target (built paths are identical
-      # across most lock updates, so even daily Dependabot bumps hit hard).
-      # Only master runs save: PR-scoped caches cannot be reused across refs.
-      - name: Restore and save the Nix store cache
-        if: matrix.cacheable
-        uses: nix-community/cache-nix-action@v7
+      # One target closure is 5-10GB, so the GitHub Actions cache (10GB per
+      # repository) cannot hold a single entry and evicts everything after
+      # each save. Cachix has no size limit and is free for open-source
+      # repositories: create the cache, put its token in the CACHIX_AUTH_TOKEN
+      # secret, and this step starts pushing at the end of each job. Without
+      # the token it only adds the cache as a substituter, which misses until
+      # the cache exists.
+      - uses: cachix/cachix-action@v18
         with:
-          # Unique per run: restore falls back to the target's latest cache
-          # and the new store is always saved on master.
-          primary-key: nix-v1-${{ matrix.target }}-${{ github.run_id }}
-          restore-prefixes-first-match: nix-v1-${{ matrix.target }}-
-          save: ${{ github.ref == 'refs/heads/master' }}
-          gc-max-store-size-linux: 4G
-          purge: true
-          # Per-target prefix: a job purges only its own target's previous
-          # generations, never the sibling jobs' caches from the same run.
-          purge-prefixes: nix-v1-${{ matrix.target }}-
-          purge-created: 0
-          purge-last-accessed: P1DT12H
-          purge-primary-key: never
+          name: minearchive-dotfiles
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       - name: Build ${{ matrix.target }}
         run: nix build '${{ matrix.attr }}' --print-build-logs --show-trace

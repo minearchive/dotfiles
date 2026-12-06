@@ -1,0 +1,57 @@
+name: dependabot-automerge
+
+# Dependabot PRs trigger CI like any other PR, so this workflow only has to
+# wait for every other check on the PR to finish and merge when they are
+# green. No repo settings, PAT, or GitHub App are involved.
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: dependabot-automerge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  automerge:
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - name: Wait for checks and merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          deadline=$((SECONDS + 5700))
+          while true; do
+            checks=$(gh pr checks "$PR_NUMBER" --json name,bucket 2>/dev/null || echo '[]')
+            others=$(jq -c '[.[] | select(.name != "automerge")]' <<<"$checks")
+            total=$(jq 'length' <<<"$others")
+            failed=$(jq '[.[] | select(.bucket == "fail")] | length' <<<"$others")
+            passed=$(jq '[.[] | select(.bucket == "pass" or .bucket == "skipping")] | length' <<<"$others")
+
+            if [ "$total" -gt 0 ] && [ "$passed" -eq "$total" ]; then
+              if [ "$failed" -gt 0 ]; then
+                echo "Some checks failed; leaving the PR open."
+                exit 1
+              fi
+              echo "All checks passed; merging."
+              gh pr merge "$PR_NUMBER" --squash --delete-branch
+              exit 0
+            fi
+
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "Timed out waiting for checks; leaving the PR open."
+              exit 1
+            fi
+            sleep 30
+          done

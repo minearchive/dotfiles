@@ -1,0 +1,66 @@
+name: nix-build
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Full builds. The desktop system is excluded: its lanzaboote config signs
+  # UKIs at build time with the sbctl bundle in /var/lib/sbctl, which only
+  # exists on the machine. It is covered by the eval job below.
+  build:
+    name: build (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: msiLaptop
+            attr: .#nixosConfigurations.msiLaptop.config.system.build.toplevel
+          - target: wsl
+            attr: .#nixosConfigurations.wsl.config.system.build.toplevel
+          - target: pastel@msiLaptop
+            attr: .#homeConfigurations."pastel@msiLaptop".activationPackage
+          - target: pastel@desktop
+            attr: .#homeConfigurations."pastel@desktop".activationPackage
+          - target: home-wsl
+            attr: .#homeConfigurations.wsl.activationPackage
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v32
+        with:
+          # Trust the flake's nixConfig substituters
+          # (numtide, pi.cachix, nix-community).
+          extra_nix_config: |
+            accept-flake-config = true
+
+      - name: Build ${{ matrix.target }}
+        run: nix build '${{ matrix.attr }}' --print-build-logs --show-trace
+
+  # Evaluation-only check for the desktop system (see the build job comment).
+  eval-desktop:
+    name: eval (desktop)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            accept-flake-config = true
+
+      - name: Evaluate the desktop system
+        run: nix eval .#nixosConfigurations.desktop.config.system.build.toplevel.drvPath --show-trace

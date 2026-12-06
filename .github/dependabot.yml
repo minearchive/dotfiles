@@ -1,0 +1,33 @@
+version: 2
+
+updates:
+  # Flake inputs: grouped into a single PR so flake.lock has one writer and
+  # CI validates one coherent lockfile snapshot per update.
+  - package-ecosystem: "nix"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    labels:
+      - "dependencies"
+      - "automated"
+    groups:
+      flake-inputs:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore(nix)"
+
+  # Keep the actions referenced in .github/workflows current.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "automated"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore(deps)"

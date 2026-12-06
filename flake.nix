@@ -1,11 +1,13 @@
 {
   nixConfig = {
     extra-substituters = [
+      "https://minearchive-dotfiles.cachix.org"
       "https://cache.numtide.com"
       "https://pi.cachix.org"
       "https://nix-community.cachix.org"
     ];
     extra-trusted-public-keys = [
+      "minearchive-dotfiles.cachix.org-1:iNpsmIMj3BfSegdsgKC+u7jXztHoE/+FEny1vW71tbo="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       "pi.cachix.org-1:lGeoGJaZ5ZDabuRzkcD5EBTNnDM4HJ1vqeOxlWk1Flk="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="

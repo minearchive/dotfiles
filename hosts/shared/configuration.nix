@@ -270,9 +270,33 @@ in
       "networkmanager"
       "wheel"
       "seat"
+      "psychopy"
     ];
     shell = pkgs.fish;
   };
+
+  users.groups.psychopy = { };
+
+  security.pam.loginLimits = [
+    {
+      domain = "@psychopy";
+      type = "-";
+      item = "nice";
+      value = "-20";
+    }
+    {
+      domain = "@psychopy";
+      type = "-";
+      item = "rtprio";
+      value = "50";
+    }
+    {
+      domain = "@psychopy";
+      type = "-";
+      item = "memlock";
+      value = "unlimited";
+    }
+  ];
 
   # Workaround for GNOME autologin: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-945091229
   systemd = {

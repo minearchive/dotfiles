@@ -349,6 +349,9 @@ in
   nix = {
     settings = {
       auto-optimise-store = true;
+      # Mid-build GC: when free space < 5GiB, collect garbage until 20GiB free.
+      min-free = 5 * 1024 * 1024 * 1024;
+      max-free = 20 * 1024 * 1024 * 1024;
       download-buffer-size = 21474836480;
       experimental-features = [
         "nix-command"

@@ -1502,6 +1502,7 @@
         "sops-nix": "sops-nix",
         "spicetify-nix": "spicetify-nix",
         "swww": "swww",
+        "wayluse": "wayluse",
         "xremap": "xremap",
         "zen-browser": "zen-browser"
       }
@@ -1834,6 +1835,26 @@
       "original": {
         "owner": "pyproject-nix",
         "repo": "uv2nix",
+        "type": "github"
+      }
+    },
+    "wayluse": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796033308,
+        "narHash": "sha256-QmFx87+/b/wzAB4ieqndCISmIUFY/m2JePb6J3zD+Hk=",
+        "owner": "nakasyou",
+        "repo": "wayluse",
+        "rev": "450132930a14037d119d2a63d85f04c12442eedf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nakasyou",
+        "repo": "wayluse",
         "type": "github"
       }
     },

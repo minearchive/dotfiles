@@ -94,6 +94,11 @@
     sidra = {
       url = "github:wimpysworld/sidra";
     };
+
+    wayluse = {
+      url = "github:nakasyou/wayluse";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

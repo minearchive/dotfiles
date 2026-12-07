@@ -53,6 +53,7 @@
     ./programs/my-shell.nix
     ./programs/wlogout.nix
     ./programs/matugen.nix
+    ./programs/wayluse.nix
     ./tools.nix
   ];
 

@@ -12,8 +12,8 @@
       bottom
       httpie
       ripgrep
-      rust-analyzer
-      rustfmt
+      # rust-analyzer
+      # rustfmt
       tree
       jq
       nixd

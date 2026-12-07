@@ -81,6 +81,8 @@
       servers.texlab = {
         enable = true;
       };
+      servers.basedpyright.enable = true;
+      servers.ruff.enable = true;
     };
 
     dependencies.flutter.package = pkgs.flutter;

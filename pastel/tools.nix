@@ -46,10 +46,12 @@ in
       jetbrains.idea
       pipes-rs
       clock-rs
-      cmatrix
-      cava
+      # cmatrix
+      # cava
+      # cbonsai
+      # tenki
       prismlauncher
-      steamcmd
+      # steamcmd
       cloudflared
       obsidian
       fastfetch
@@ -80,10 +82,10 @@ in
       agents.claude-code
       agents.ccusage
       agents.opencode2
-      agents.codex
+      # agents.codex
       agents.omp
-      agents.chatgpt
-      agents.claude-desktop
+      # agents.chatgpt
+      # agents.claude-desktop
       agents.mistral-vibe
       agents.herdr-app
       agents.orca
@@ -91,7 +93,7 @@ in
       agents.dsh
       agents.herdr
       colab-cli
-      label-studio-cli
+      # label-studio-cli
       kyoshin
       apple-music
     ];

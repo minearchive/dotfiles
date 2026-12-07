@@ -39,7 +39,7 @@
     kyoshin-flake.url = "github:minearchive/kyoshin-flake";
 
     # The bar. `nix flake update my-shell` picks up new commits on the branch.
-    my-shell.url = "github:minearchive/shell/spike/antiwebui";
+    my-shell.url = "github:minearchive/shell/rewrite";
 
     matugen.url = "github:InioX/Matugen";
 

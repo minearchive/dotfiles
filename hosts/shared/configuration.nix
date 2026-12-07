@@ -484,19 +484,12 @@ in
   # Edit with: sudo env SOPS_AGE_SSH_PRIVATE_KEY_FILE=/etc/ssh/ssh_host_ed25519_key sops secrets/secrets.yaml
   sops.defaultSopsFile = ../../secrets/secrets.yaml;
   sops.secrets."hermes/openrouter_api_key" = { };
-  sops.secrets."env/mistral_vibe_key" = {
+  # OpenKodo key; pi and omp read the file directly (pastel/programs/pi.nix).
+  sops.secrets."env/openkodo_api_key" = {
     owner = "minearchive";
   };
   sops.templates."hermes-env".content = ''
     OPENROUTER_API_KEY=${config.sops.placeholder."hermes/openrouter_api_key"}
-    MISTRAL_VIBE_API_KEY=${config.sops.placeholder."env/mistral_vibe_key"}
-  '';
-
-  # Read at shell startup so the key never lands in the Nix store.
-  environment.extraInit = ''
-    if [ -r ${config.sops.secrets."env/mistral_vibe_key".path} ]; then
-      export MISTRAL_API_KEY="$(cat ${config.sops.secrets."env/mistral_vibe_key".path})"
-    fi
   '';
 
   # ── hermes-agent ─────────────────────────────────────────────────────────

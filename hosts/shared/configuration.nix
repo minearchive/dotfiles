@@ -486,7 +486,7 @@ in
   sops.secrets."hermes/openrouter_api_key" = { };
   # OpenKodo key; pi and omp read the file directly (pastel/programs/pi.nix).
   sops.secrets."env/openkodo_api_key" = {
-    owner = "minearchive";
+    owner = user.name;
   };
   sops.templates."hermes-env".content = ''
     OPENROUTER_API_KEY=${config.sops.placeholder."hermes/openrouter_api_key"}

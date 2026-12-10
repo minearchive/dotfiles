@@ -32,16 +32,20 @@ let
         maxTokens = 65536;
       }
     ];
-  # Read the sops secret directly: an env var would only reach shells started
-  # after a fresh login (set-environment runs once per session).
-  openkodo = {
-    providers.openkodo = {
+  providers = {
+    # Read the sops secret directly: an env var would only reach shells started
+    # after a fresh login (set-environment runs once per session).
+    openkodo = {
       name = "OpenKodo";
       baseUrl = "https://api.openkodo.dev/v1";
       api = "openai-completions";
       apiKey = "!cat /run/secrets/env/openkodo_api_key";
       models = openkodoModels;
     };
+  };
+  modelsFile = {
+    text = builtins.toJSON { inherit providers; };
+    force = true;
   };
 in
 {
@@ -51,9 +55,6 @@ in
 
   # Not the module's `models` option: it copies the file only when missing, so
   # later changes never land. force replaces that old copy. JSON is valid YAML.
-  home.file.".pi/agent/models.json" = {
-    text = builtins.toJSON openkodo;
-    force = true;
-  };
-  home.file.".omp/agent/models.yml".text = builtins.toJSON openkodo;
+  home.file.".pi/agent/models.json" = modelsFile;
+  home.file.".omp/agent/models.yml" = modelsFile;
 }

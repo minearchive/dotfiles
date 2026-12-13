@@ -20,6 +20,7 @@ in
         direnv
         nil
         nixd
+        nodejs
         kdePackages.kdenlive
       ]
       ++ [
@@ -33,5 +34,6 @@ in
   imports = [
     ./programs/fish.nix
     ./programs/git.nix
+    ./programs/starship.nix
   ];
 }

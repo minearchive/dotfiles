@@ -15,6 +15,7 @@ let
       })
       [
         "deepseek-v4.1-flash-1017"
+        "deepseek-v4.1-flash-1214"
         "deepseek-v4.1-flash-economy"
         "deepseek-v4-pro-0813"
         "glm-5.3"

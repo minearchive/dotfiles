@@ -44,7 +44,12 @@ let
       models = openkodoModels;
     };
   };
-  modelsFile = {
+  # Built into pi, so the key alone enables its bundled Gemini models. pi only:
+  # omp shares the providers above, not this one.
+  piProviders = providers // {
+    google.apiKey = "!cat /run/secrets/env/gemini_api_key";
+  };
+  mkModelsFile = providers: {
     text = builtins.toJSON { inherit providers; };
     force = true;
   };
@@ -56,6 +61,6 @@ in
 
   # Not the module's `models` option: it copies the file only when missing, so
   # later changes never land. force replaces that old copy. JSON is valid YAML.
-  home.file.".pi/agent/models.json" = modelsFile;
-  home.file.".omp/agent/models.yml" = modelsFile;
+  home.file.".pi/agent/models.json" = mkModelsFile piProviders;
+  home.file.".omp/agent/models.yml" = mkModelsFile providers;
 }

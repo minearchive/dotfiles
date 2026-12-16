@@ -488,6 +488,10 @@ in
   sops.secrets."env/openkodo_api_key" = {
     owner = user.name;
   };
+  # Gemini API key from Google AI Studio, readable at /run/secrets/env/gemini_api_key.
+  sops.secrets."env/gemini_api_key" = {
+    owner = user.name;
+  };
   sops.templates."hermes-env".content = ''
     OPENROUTER_API_KEY=${config.sops.placeholder."hermes/openrouter_api_key"}
   '';

@@ -37,6 +37,7 @@
   };
 
   imports = [
+    ./programs/agent-config.nix
     ./programs/fcitx5.nix
     ./programs/fish.nix
     ./programs/git.nix

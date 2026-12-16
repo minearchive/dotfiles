@@ -15,6 +15,13 @@
   };
 
   inputs = {
+    # Shared agent skills and pi extensions. `nix flake update agent-config`
+    # picks up new commits.
+    agent-config = {
+      url = "github:minearchive/agent-config";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     llm-agents-nix.url = "github:numtide/llm-agents.nix";
 
     hermes-agent.url = "github:NousResearch/hermes-agent";

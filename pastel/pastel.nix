@@ -54,6 +54,7 @@
     ./programs/wlogout.nix
     ./programs/matugen.nix
     ./programs/wayluse.nix
+    ./programs/yumic.nix
     ./tools.nix
   ];
 

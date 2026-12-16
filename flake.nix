@@ -161,6 +161,8 @@
         wsl = mkHome [ ./wsl/wsl.nix ];
       };
 
+      packages.${system}.yumic = pkgs.callPackage ./yumic { };
+
       checks.${system} = {
         inherit pre-commit-check;
       };

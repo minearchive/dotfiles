@@ -378,6 +378,9 @@ in
   networking.firewall = {
     enable = true;
 
+    # YuMic (WO Mic client): audio from the phone.
+    allowedUDPPorts = [ 49152 ];
+
     allowedTCPPortRanges = [
       {
         from = 1714;

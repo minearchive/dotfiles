@@ -115,7 +115,7 @@ in
   fonts = {
     packages = with pkgs; [
       noto-fonts-cjk-serif
-      noto-fonts-cjk-sans
+      noto-fonts-cjk-sans-static
       noto-fonts-color-emoji
       nerd-fonts.jetbrains-mono
       nerd-fonts.blex-mono

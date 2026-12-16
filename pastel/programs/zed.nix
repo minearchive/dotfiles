@@ -70,7 +70,7 @@ in
   home.packages = [
     pkgs.jetbrains-mono
     soroemono
-    pkgs.noto-fonts-cjk-sans
+    pkgs.noto-fonts-cjk-sans-static
   ];
 
   fonts.fontconfig.enable = true;

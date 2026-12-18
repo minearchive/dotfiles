@@ -2,25 +2,46 @@
   "nodes": {
     "agent-config": {
       "inputs": {
+        "anthropic-skills": "anthropic-skills",
+        "mattpocock-skills": "mattpocock-skills",
         "nixpkgs": [
           "nixpkgs"
         ],
         "omp-throughput": "omp-throughput",
         "pi-better-render": "pi-better-render",
         "pi-subagents": "pi-subagents",
-        "pi-web-access": "pi-web-access"
+        "pi-swarm": "pi-swarm",
+        "pi-web-access": "pi-web-access",
+        "superpowers": "superpowers",
+        "vercel-labs-skills": "vercel-labs-skills"
       },
       "locked": {
-        "lastModified": 1797406020,
-        "narHash": "sha256-fHWMqgV+ZHyligExxw/qLMdFIbMyYKtUJfTdHp7+p2w=",
+        "lastModified": 1797566898,
+        "narHash": "sha256-7N0nz2V8Pceb6uYDSJ7LE9jZIDLs52akHmpDEzO3jcw=",
         "owner": "minearchive",
         "repo": "agent-config",
-        "rev": "b55b509e0f8e4130f5d9b4b0e8c910be39f30037",
+        "rev": "19d7591e8584655b5bc28219f99d7d24dcffd790",
         "type": "github"
       },
       "original": {
         "owner": "minearchive",
         "repo": "agent-config",
+        "type": "github"
+      }
+    },
+    "anthropic-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796405336,
+        "narHash": "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=",
+        "owner": "anthropics",
+        "repo": "skills",
+        "rev": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anthropics",
+        "repo": "skills",
         "type": "github"
       }
     },
@@ -994,6 +1015,22 @@
         "type": "github"
       }
     },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797499423,
+        "narHash": "sha256-DyMKTrOgl2y2Zzw8jMeSJmXpaeDROrUUjrPlN+H3fsM=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "61703f8f71d668e40369940cc95e0d758d02e67b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "matugen": {
       "inputs": {
         "nixpkgs": "nixpkgs_5",
@@ -1525,6 +1562,22 @@
         "type": "github"
       }
     },
+    "pi-swarm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797286677,
+        "narHash": "sha256-ENLII+vmT+zVsXAATdQuQajPsPWcavo4qFRujiYtbo4=",
+        "owner": "huggingface",
+        "repo": "pi-swarm",
+        "rev": "6e8b41d9052a0de3997cd9b0ac0feed9468855e4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "huggingface",
+        "repo": "pi-swarm",
+        "type": "github"
+      }
+    },
     "pi-web-access": {
       "flake": false,
       "locked": {
@@ -1784,6 +1837,22 @@
         "type": "github"
       }
     },
+    "superpowers": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797033615,
+        "narHash": "sha256-uAzQlxQtuWLyT1XQqm/NOSzkT5TXpQgWLH+tUWMiXSM=",
+        "owner": "obra",
+        "repo": "superpowers",
+        "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "type": "github"
+      },
+      "original": {
+        "owner": "obra",
+        "repo": "superpowers",
+        "type": "github"
+      }
+    },
     "swww": {
       "inputs": {
         "flake-compat": "flake-compat_5",
@@ -2013,6 +2082,22 @@
       "original": {
         "owner": "pyproject-nix",
         "repo": "uv2nix",
+        "type": "github"
+      }
+    },
+    "vercel-labs-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797484263,
+        "narHash": "sha256-hP0nOz+8+0mUSitm4IMroNaSDjdJkxFfe4eko9CtU8c=",
+        "owner": "vercel-labs",
+        "repo": "skills",
+        "rev": "97dc068369c333513f644050f39315cb745d73d4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vercel-labs",
+        "repo": "skills",
         "type": "github"
       }
     },

@@ -4,34 +4,173 @@
 }:
 let
   # OpenKodo: OpenAI-compatible subscription API. The key is the sops secret
-  # env/openkodo_api_key (hosts/shared/configuration.nix).
+  # env/openkodo_api_key (hosts/shared/configuration.nix, hosts/wsl/configuration.nix).
+  # /v1/models lists each model's accepted reasoning_effort values. pi offers
+  # off..high by default and xhigh/max only when explicitly mapped, so missing
+  # efforts are hidden with null and remapped ones are spelled out here.
+  deepseekLevels = {
+    off = "none";
+    minimal = "low";
+    low = "low";
+    medium = "high";
+    high = "high";
+    max = "max";
+  };
+  mediumOnlyLevels = {
+    off = null;
+    minimal = null;
+  };
+  mediumMaxLevels = mediumOnlyLevels // {
+    max = "max";
+  };
+  gptLevels = mediumOnlyLevels // {
+    xhigh = "xhigh";
+    max = "max";
+  };
+  museLevels = {
+    off = null;
+    minimal = "minimal";
+    low = "low";
+    medium = "medium";
+    high = "high";
+    xhigh = "xhigh";
+    max = "max";
+  };
+  mkModel =
+    {
+      id,
+      contextWindow,
+      maxTokens,
+      input ? [ "text" ],
+      thinkingLevelMap ? null,
+    }:
+    {
+      inherit id;
+      reasoning = true;
+      inherit contextWindow maxTokens input;
+    }
+    // (if thinkingLevelMap == null then { } else { inherit thinkingLevelMap; });
+  mkModels = common: ids: map (id: mkModel (common // { inherit id; })) ids;
   openkodoModels =
-    map
-      (id: {
-        inherit id;
-        reasoning = true;
+    mkModels
+      {
         contextWindow = 1000000;
         maxTokens = 65536;
-      })
+        input = [
+          "text"
+          "image"
+        ];
+        thinkingLevelMap = deepseekLevels;
+      }
       [
         "deepseek-v4.1-flash-1017"
         "deepseek-v4.1-flash-1214"
         "deepseek-v4.1-flash-economy"
-        "deepseek-v4-pro-0813"
-        "glm-5.3"
-        "glm-5.3-flash"
-        "MiniMax-M4"
-        "claude-haiku-5-5"
-        "hy4"
-        "hy4-flash"
       ]
+    ++
+      mkModels
+        {
+          contextWindow = 1052672;
+          maxTokens = 128000;
+          input = [
+            "text"
+            "image"
+          ];
+          thinkingLevelMap = gptLevels;
+        }
+        [
+          "gpt-6.2-sol"
+          "gpt-6.2-astra"
+          "gpt-6.3-astra"
+        ]
+    ++
+      mkModels
+        {
+          contextWindow = 1050000;
+          maxTokens = 128000;
+          input = [
+            "text"
+            "image"
+          ];
+          thinkingLevelMap = gptLevels;
+        }
+        [
+          "gpt-6.1-terra"
+          "gpt-6-luna"
+        ]
     ++ [
-      {
-        id = "glm-5.3-flashx";
-        reasoning = true;
-        contextWindow = 131072;
+      (mkModel {
+        id = "deepseek-v4-pro-0813";
+        contextWindow = 1000000;
+        maxTokens = 131072;
+        thinkingLevelMap = deepseekLevels;
+      })
+      (mkModel {
+        id = "claude-haiku-5-5";
+        contextWindow = 1000000;
+        maxTokens = 64000;
+        input = [
+          "text"
+          "image"
+        ];
+        thinkingLevelMap = mediumOnlyLevels;
+      })
+      (mkModel {
+        id = "glm-5.3";
+        contextWindow = 1000000;
+        maxTokens = 131072;
+        input = [
+          "text"
+          "image"
+        ];
+        thinkingLevelMap = mediumOnlyLevels;
+      })
+      (mkModel {
+        id = "glm-5.3-flash";
+        contextWindow = 1000000;
+        maxTokens = 131072;
+        input = [
+          "text"
+          "image"
+        ];
+        thinkingLevelMap = mediumOnlyLevels;
+      })
+      (mkModel {
+        id = "MiniMax-M4";
+        contextWindow = 1000000;
+        maxTokens = 131072;
+        input = [
+          "text"
+          "image"
+        ];
+        thinkingLevelMap = mediumMaxLevels;
+      })
+      (mkModel {
+        id = "hy4";
+        contextWindow = 1000000;
         maxTokens = 65536;
-      }
+        thinkingLevelMap = mediumOnlyLevels;
+      })
+      (mkModel {
+        id = "hy4-flash";
+        contextWindow = 1000000;
+        maxTokens = 131072;
+        input = [
+          "text"
+          "image"
+        ];
+        thinkingLevelMap = mediumOnlyLevels;
+      })
+      (mkModel {
+        id = "muse-ember-1.1";
+        contextWindow = 1048576;
+        maxTokens = 524288;
+        input = [
+          "text"
+          "image"
+        ];
+        thinkingLevelMap = museLevels;
+      })
     ];
   providers = {
     # Read the sops secret directly: an env var would only reach shells started

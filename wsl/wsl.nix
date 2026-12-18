@@ -32,6 +32,8 @@ in
   };
 
   imports = [
+    ../pastel/programs/agent-config.nix
+    ../pastel/programs/pi.nix
     ./programs/fish.nix
     ./programs/git.nix
     ./programs/starship.nix

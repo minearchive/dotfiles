@@ -18,12 +18,13 @@ in
   ];
 
   # No SSH host key in WSL: decrypt with the user's age key instead.
-  # Declare sops.secrets only after `sops updatekeys` has added the wsl
-  # recipient to secrets.yaml, otherwise activation fails to decrypt.
   sops = {
     defaultSopsFile = ../../secrets/secrets.yaml;
     age.keyFile = "/home/${wslUser}/.config/sops/age/keys.txt";
     age.sshKeyPaths = [ ];
+    # API keys read by pi (pastel/programs/pi.nix).
+    secrets."env/openkodo_api_key".owner = wslUser;
+    secrets."env/gemini_api_key".owner = wslUser;
   };
 
   environment.systemPackages = with pkgs; [

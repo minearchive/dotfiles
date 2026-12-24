@@ -21,6 +21,7 @@ in
         "65536"
       ];
     }))
+    pkgs.mixxx
   ];
 
   home.sessionVariables = {

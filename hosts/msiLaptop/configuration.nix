@@ -25,7 +25,14 @@
   boot.kernelParams = [
     "i915.force_probe=a7aa"
     "snd-intel-psdcfg.dsp_driver=1"
+    "cfg80211.ieee80211_regdom=JP"
   ];
+
+  boot.extraModprobeConfig = ''
+    options cfg80211 ieee80211_regdom=JP
+  '';
+
+  hardware.wirelessRegulatoryDatabase = true;
 
   programs.kdeconnect = {
     enable = true;

@@ -14,6 +14,13 @@ updates:
       flake-inputs:
         patterns:
           - "*"
+    # Managed by agent-config together with their hardcoded npmDepsHash in
+    # list.nix. Overriding only the source here breaks hash consistency.
+    ignore:
+      - dependency-name: "pi-better-render"
+      - dependency-name: "pi-subagents"
+      - dependency-name: "pi-swarm"
+      - dependency-name: "pi-web-access"
     commit-message:
       prefix: "chore(nix)"
 

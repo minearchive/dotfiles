@@ -19,8 +19,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Check the PR author, not the event actor, so human pushes to a Dependabot
+  # branch (fix commits, hash updates) still trigger automerge.
   automerge:
-    if: github.actor == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 125
     steps:

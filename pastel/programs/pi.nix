@@ -36,6 +36,14 @@ let
     xhigh = "xhigh";
     max = "max";
   };
+  subqLevels = {
+    off = null;
+    minimal = "low";
+    low = "low";
+    medium = "high";
+    high = "high";
+    max = "max";
+  };
   mkModel =
     {
       id,
@@ -55,7 +63,7 @@ let
     mkModels
       {
         contextWindow = 1000000;
-        maxTokens = 65536;
+        maxTokens = 393216;
         input = [
           "text"
           "image"
@@ -65,7 +73,9 @@ let
       [
         "deepseek-v4.1-flash-1017"
         "deepseek-v4.1-flash-1214"
+        "deepseek-v4.1-flash-1214-fast"
         "deepseek-v4.1-flash-economy"
+        "deepseek-v4.1-flash-economy-1214"
       ]
     ++
       mkModels
@@ -97,6 +107,47 @@ let
         [
           "gpt-6.1-terra"
           "gpt-6-luna"
+        ]
+    ++
+      mkModels
+        {
+          contextWindow = 4194304;
+          maxTokens = 4194304;
+          input = [
+            "text"
+            "image"
+          ];
+          thinkingLevelMap = subqLevels;
+        }
+        [
+          "subq-savant-1.4"
+          "subquadratic/subq-savant-1.5"
+        ]
+    ++
+      mkModels
+        {
+          contextWindow = 1048576;
+          maxTokens = 262144;
+          input = [
+            "text"
+            "image"
+          ];
+          thinkingLevelMap = mediumOnlyLevels;
+        }
+        [
+          "mistral/mistral-5-nano"
+          "mistral/mistral-5-flash"
+        ]
+    ++
+      mkModels
+        {
+          contextWindow = 1048576;
+          maxTokens = 131072;
+          thinkingLevelMap = mediumOnlyLevels;
+        }
+        [
+          "beam-1.0-contributor"
+          "amazon/ergo-1.0"
         ]
     ++ [
       (mkModel {
@@ -136,6 +187,16 @@ let
         thinkingLevelMap = mediumOnlyLevels;
       })
       (mkModel {
+        id = "kimi-k3.2-flash";
+        contextWindow = 1000000;
+        maxTokens = 131072;
+        input = [
+          "text"
+          "image"
+        ];
+        thinkingLevelMap = mediumOnlyLevels;
+      })
+      (mkModel {
         id = "MiniMax-M4";
         contextWindow = 1000000;
         maxTokens = 131072;
@@ -162,7 +223,27 @@ let
         thinkingLevelMap = mediumOnlyLevels;
       })
       (mkModel {
+        id = "tencent/hy4.1-flash";
+        contextWindow = 1000000;
+        maxTokens = 64000;
+        input = [
+          "text"
+          "image"
+        ];
+        thinkingLevelMap = mediumOnlyLevels;
+      })
+      (mkModel {
         id = "muse-ember-1.1";
+        contextWindow = 1048576;
+        maxTokens = 524288;
+        input = [
+          "text"
+          "image"
+        ];
+        thinkingLevelMap = museLevels;
+      })
+      (mkModel {
+        id = "meta-llama/muse-glimmer-1.5";
         contextWindow = 1048576;
         maxTokens = 524288;
         input = [

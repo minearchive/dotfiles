@@ -59,7 +59,6 @@ in
       wl-clipboard
       hyprshot
       lollypop
-      puddletag
       unzip
       playerctl
       chromium
